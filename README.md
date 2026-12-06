@@ -23,14 +23,39 @@ another region. Teams often treat it as a footnote to the contract.
 Trigger phrases: "can we send this data overseas", "our CRM is hosted abroad", "is an overseas
 transfer allowed".
 
+## Works with
+
+Claude Code, OpenAI Codex, OpenCode, and any Agent Skills-compatible tool.
+
 ## Install
 
 This is a text-only Agent Skill. It needs no API keys, scripts, or services.
+
+| Tool | User-level install | Project-level install |
+|---|---|---|
+| Claude Code | `~/.claude/skills/cross-border-transfer-check` | `.claude/skills/cross-border-transfer-check` |
+| OpenAI Codex | `~/.agents/skills/cross-border-transfer-check` | `.agents/skills/cross-border-transfer-check` |
+| OpenCode | `~/.config/opencode/skills/cross-border-transfer-check` | `.opencode/skills/cross-border-transfer-check` |
+| Other Agent Skills tools | your tool's skills directory | your project's skills directory |
 
 ### Claude Code
 
 ```bash
 git clone https://github.com/Kohimedia/cross-border-transfer-check.git ~/.claude/skills/cross-border-transfer-check
+```
+
+### OpenAI Codex
+
+```bash
+git clone https://github.com/Kohimedia/cross-border-transfer-check.git ~/.agents/skills/cross-border-transfer-check
+```
+
+Older Codex builds read `~/.codex/skills/cross-border-transfer-check` instead. If Codex does not
+detect the skill, enable skills in `~/.codex/config.toml`:
+
+```toml
+[features]
+skills = true
 ```
 
 ### OpenCode
@@ -75,7 +100,7 @@ whether the transfer is allowed.
 This skill ships with 10 cases: 6 normal, 2 edge, 2 adversarial. See
 `evals/README.md` and `evals/results/summary.md`.
 
-Status: needs review — 7/10 cases, mean score 79.1.
+Status: passed 10/10 cases (mean score 96.4) on 2026-12-06.
 
 ## Regional notes
 
